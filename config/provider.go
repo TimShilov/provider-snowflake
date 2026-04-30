@@ -5,6 +5,19 @@ import (
 	_ "embed"
 
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
+
+	clusterdb "github.com/TimShilov/provider-snowflake/config/cluster/database"
+	clustergrant "github.com/TimShilov/provider-snowflake/config/cluster/grant"
+	clusterrole "github.com/TimShilov/provider-snowflake/config/cluster/role"
+	clusterschema "github.com/TimShilov/provider-snowflake/config/cluster/schema"
+	clusteruser "github.com/TimShilov/provider-snowflake/config/cluster/user"
+	clusterwarehouse "github.com/TimShilov/provider-snowflake/config/cluster/warehouse"
+	nsdb "github.com/TimShilov/provider-snowflake/config/namespaced/database"
+	nsgrant "github.com/TimShilov/provider-snowflake/config/namespaced/grant"
+	nsrole "github.com/TimShilov/provider-snowflake/config/namespaced/role"
+	nsschema "github.com/TimShilov/provider-snowflake/config/namespaced/schema"
+	nsuser "github.com/TimShilov/provider-snowflake/config/namespaced/user"
+	nswarehouse "github.com/TimShilov/provider-snowflake/config/namespaced/warehouse"
 )
 
 const (
@@ -29,7 +42,12 @@ func GetProvider() *ujconfig.Provider {
 		))
 
 	for _, configure := range []func(provider *ujconfig.Provider){
-		// resource group configurators added in Task 7
+		clusterdb.Configure,
+		clusterschema.Configure,
+		clusterwarehouse.Configure,
+		clusterrole.Configure,
+		clusteruser.Configure,
+		clustergrant.Configure,
 	} {
 		configure(pc)
 	}
@@ -52,7 +70,12 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		}))
 
 	for _, configure := range []func(provider *ujconfig.Provider){
-		// resource group configurators added in Task 7
+		nsdb.Configure,
+		nsschema.Configure,
+		nswarehouse.Configure,
+		nsrole.Configure,
+		nsuser.Configure,
+		nsgrant.Configure,
 	} {
 		configure(pc)
 	}
