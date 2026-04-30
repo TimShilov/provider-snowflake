@@ -10,15 +10,27 @@ package cluster
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
+	v1alpha1 "github.com/TimShilov/provider-snowflake/apis/cluster/database/v1alpha1"
+	v1alpha1grant "github.com/TimShilov/provider-snowflake/apis/cluster/grant/v1alpha1"
+	v1alpha1role "github.com/TimShilov/provider-snowflake/apis/cluster/role/v1alpha1"
+	v1alpha1schema "github.com/TimShilov/provider-snowflake/apis/cluster/schema/v1alpha1"
+	v1alpha1user "github.com/TimShilov/provider-snowflake/apis/cluster/user/v1alpha1"
 	v1alpha1cluster "github.com/TimShilov/provider-snowflake/apis/cluster/v1alpha1"
 	v1beta1 "github.com/TimShilov/provider-snowflake/apis/cluster/v1beta1"
+	v1alpha1warehouse "github.com/TimShilov/provider-snowflake/apis/cluster/warehouse/v1alpha1"
 )
 
 func init() {
 	// Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
 	AddToSchemes = append(AddToSchemes,
+		v1alpha1.SchemeBuilder.AddToScheme,
+		v1alpha1grant.SchemeBuilder.AddToScheme,
+		v1alpha1role.SchemeBuilder.AddToScheme,
+		v1alpha1schema.SchemeBuilder.AddToScheme,
+		v1alpha1user.SchemeBuilder.AddToScheme,
 		v1alpha1cluster.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,
+		v1alpha1warehouse.SchemeBuilder.AddToScheme,
 	)
 }
 

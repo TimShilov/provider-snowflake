@@ -1,0 +1,59 @@
+apiVersion: grant.snowflake.crossplane.io/v1alpha1
+kind: PrivilegesToAccountRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: grant/v1alpha1/privilegestoaccountrole
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountRoleNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: db_role
+    onAccount: true
+    privileges:
+    - CREATE DATABASE
+    - CREATE USER
+
+---
+
+apiVersion: role.snowflake.crossplane.io/v1alpha1
+kind: AccountRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: grant/v1alpha1/privilegestoaccountrole
+  labels:
+    testing.upbound.io/example-name: db_role
+  name: db-role
+spec:
+  forProvider: {}
+
+---
+
+apiVersion: database.snowflake.crossplane.io/v1alpha1
+kind: Database
+metadata:
+  annotations:
+    meta.upbound.io/example-id: grant/v1alpha1/privilegestoaccountrole
+  labels:
+    testing.upbound.io/example-name: db
+  name: db
+spec:
+  forProvider: {}
+
+---
+
+apiVersion: schema.snowflake.crossplane.io/v1alpha1
+kind: Schema
+metadata:
+  annotations:
+    meta.upbound.io/example-id: grant/v1alpha1/privilegestoaccountrole
+  labels:
+    testing.upbound.io/example-name: my_schema
+  name: my-schema
+spec:
+  forProvider:
+    databaseSelector:
+      matchLabels:
+        testing.upbound.io/example-name: db
