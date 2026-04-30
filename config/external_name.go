@@ -7,17 +7,25 @@ import (
 // ExternalNameConfigs contains all external name configurations for this
 // provider.
 var ExternalNameConfigs = map[string]config.ExternalName{
-	// Import requires using a randomly generated ID from provider: nl-2e21sda
-	"null_resource": idWithStub(),
-}
+	// snowflake_database import ID = database name
+	"snowflake_database": config.NameAsIdentifier,
 
-func idWithStub() config.ExternalName {
-	e := config.IdentifierFromProvider
-	e.GetExternalNameFn = func(tfstate map[string]any) (string, error) {
-		en, _ := config.IDAsExternalName(tfstate)
-		return en, nil
-	}
-	return e
+	// snowflake_schema import ID = "database_name"."schema_name"
+	// The external name is the schema name; database is a parameter.
+	"snowflake_schema": config.TemplatedStringAsIdentifier("name", `"{{ .parameters.database }}"."{{ .external_name }}"`),
+
+	// snowflake_warehouse import ID = warehouse name
+	"snowflake_warehouse": config.NameAsIdentifier,
+
+	// snowflake_account_role import ID = role name
+	"snowflake_account_role": config.NameAsIdentifier,
+
+	// snowflake_user import ID = user name
+	"snowflake_user": config.NameAsIdentifier,
+
+	// snowflake_grant_privileges_to_account_role uses a complex pipe-delimited
+	// composite ID managed by the provider; we source it from provider state.
+	"snowflake_grant_privileges_to_account_role": config.IdentifierFromProvider,
 }
 
 // ExternalNameConfigurations applies all external name configs listed in the
