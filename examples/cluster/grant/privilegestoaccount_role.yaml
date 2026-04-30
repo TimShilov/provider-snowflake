@@ -1,0 +1,14 @@
+apiVersion: grant.snowflake.crossplane.io/v1alpha1
+kind: PrivilegesToAccountRole
+metadata:
+  name: example-grant
+spec:
+  forProvider:
+    accountRoleName: EXAMPLE_ROLE
+    onSchemaObject:
+      - objectType: TABLE
+        objectName: '"EXAMPLE_DB"."MY_SCHEMA"."MY_TABLE"'
+    privileges:
+      - SELECT
+  providerConfigRef:
+    name: default

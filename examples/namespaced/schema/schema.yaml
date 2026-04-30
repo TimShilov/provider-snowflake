@@ -1,0 +1,12 @@
+apiVersion: schema.snowflake.m.crossplane.io/v1alpha1
+kind: Schema
+metadata:
+  name: example-schema
+  namespace: default
+  annotations:
+    crossplane.io/external-name: MY_SCHEMA
+spec:
+  forProvider:
+    database: EXAMPLE_DB
+  providerConfigRef:
+    name: default

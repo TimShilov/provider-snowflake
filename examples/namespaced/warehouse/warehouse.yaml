@@ -1,0 +1,12 @@
+apiVersion: warehouse.snowflake.m.crossplane.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: example-warehouse
+  namespace: default
+  annotations:
+    crossplane.io/external-name: EXAMPLE_WH
+spec:
+  forProvider:
+    warehouseSize: XSMALL
+  providerConfigRef:
+    name: default

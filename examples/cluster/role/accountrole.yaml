@@ -1,0 +1,10 @@
+apiVersion: role.snowflake.crossplane.io/v1alpha1
+kind: AccountRole
+metadata:
+  name: example-role
+  annotations:
+    crossplane.io/external-name: EXAMPLE_ROLE
+spec:
+  forProvider: {}
+  providerConfigRef:
+    name: default

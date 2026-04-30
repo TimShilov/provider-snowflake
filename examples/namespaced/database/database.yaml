@@ -1,0 +1,11 @@
+apiVersion: database.snowflake.m.crossplane.io/v1alpha1
+kind: Database
+metadata:
+  name: example-database
+  namespace: default
+  annotations:
+    crossplane.io/external-name: EXAMPLE_DB
+spec:
+  forProvider: {}
+  providerConfigRef:
+    name: default

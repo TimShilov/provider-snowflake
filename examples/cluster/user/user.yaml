@@ -1,0 +1,12 @@
+apiVersion: user.snowflake.crossplane.io/v1alpha1
+kind: User
+metadata:
+  name: example-user
+  annotations:
+    crossplane.io/external-name: EXAMPLE_USER
+spec:
+  forProvider:
+    defaultWarehouse: EXAMPLE_WH
+    defaultRole: EXAMPLE_ROLE
+  providerConfigRef:
+    name: default
