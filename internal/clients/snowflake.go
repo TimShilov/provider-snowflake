@@ -16,12 +16,19 @@ import (
 )
 
 const (
-	// error messages
 	errNoProviderConfig     = "no providerConfigRef provided"
 	errGetProviderConfig    = "cannot get referenced ProviderConfig"
 	errTrackUsage           = "cannot track ProviderConfig usage"
 	errExtractCredentials   = "cannot extract credentials"
 	errUnmarshalCredentials = "cannot unmarshal snowflake credentials as JSON"
+
+	keyOrganizationName = "organization_name"
+	keyAccountName      = "account_name"
+	keyUser             = "user"
+	keyPassword         = "password"
+	keyPrivateKey       = "private_key"
+	keyPrivateKeyPass   = "private_key_passphrase"
+	keyAuthenticator    = "authenticator"
 )
 
 // TerraformSetupBuilder builds Terraform a terraform.SetupFn function which
@@ -50,11 +57,17 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 			return ps, errors.Wrap(err, errUnmarshalCredentials)
 		}
 
-		// Set credentials in Terraform provider configuration.
-		/*ps.Configuration = map[string]any{
-			"username": creds["username"],
-			"password": creds["password"],
-		}*/
+		cfg := map[string]any{}
+		for _, k := range []string{
+			keyOrganizationName, keyAccountName, keyUser,
+			keyPassword, keyPrivateKey, keyPrivateKeyPass, keyAuthenticator,
+		} {
+			if v, ok := creds[k]; ok && v != "" {
+				cfg[k] = v
+			}
+		}
+		ps.Configuration = cfg
+
 		return ps, nil
 	}
 }
@@ -114,11 +127,9 @@ func resolveModern(ctx context.Context, crClient client.Client, mg resource.Mode
 	}
 	pcObj, ok := pcRuntimeObj.(client.Object)
 	if !ok {
-		// This indicates a programming error, types are not properly generated
-		return nil, errors.New(" is not an Object")
+		return nil, errors.New("ProviderConfig is not a client.Object")
 	}
 
-	// Namespace will be ignored if the PC is a cluster-scoped type
 	if err := crClient.Get(ctx, types.NamespacedName{Name: configRef.Name, Namespace: mg.GetNamespace()}, pcObj); err != nil {
 		return nil, errors.Wrap(err, errGetProviderConfig)
 	}
