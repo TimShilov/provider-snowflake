@@ -1,15 +1,27 @@
 # Provider Snowflake
 
-`provider-snowflake` is a [Crossplane](https://crossplane.io/) provider
-snowflake that is built using [Upjet](https://github.com/crossplane/upjet) code
-generation tools and exposes XRM-conformant managed resources for the Snowflake
-API.
+Provider Snowflake is a [Crossplane](https://crossplane.io/) provider built with
+[Upjet](https://github.com/crossplane/upjet) for managing Snowflake resources.
+It exposes XRM-conformant managed resources for the Snowflake API.
+
+## Supported Resources
+
+- **Database** (`database.snowflake.crossplane.io`)
+- **Schema** (`schema.snowflake.crossplane.io`)
+- **Warehouse** (`warehouse.snowflake.crossplane.io`)
+- **AccountRole** (`role.snowflake.crossplane.io`)
+- **User** (`user.snowflake.crossplane.io`)
+- **GrantPrivilegesToAccountRole** (`grant.snowflake.crossplane.io`)
 
 ## Getting Started
 
-This snowflake serves as a starting point for generating a new [Crossplane Provider](https://docs.crossplane.io/latest/packages/providers/) using the [`upjet`](https://github.com/crossplane/upjet) tooling. Please follow the guide linked below to generate a new Provider:
+Install the provider:
 
-https://github.com/crossplane/upjet/blob/main/docs/generating-a-provider.md
+```console
+kubectl crossplane install provider xpkg.upbound.io/timshilov/provider-snowflake:latest
+```
+
+Configure authentication by creating a `ProviderConfig` with your Snowflake credentials. See `examples/providerconfig/` for reference.
 
 ## Developing
 
